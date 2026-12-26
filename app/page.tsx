@@ -1,21 +1,11 @@
-'use client';
-
 import HeroSection from './components/HeroSection';
-import SkillsSection from './components/SkillsSection';
-import AppShowcase from './components/AppShowcase';
-import DevelopmentProcess from './components/DevelopmentProcess';
-import ContactSection from './components/ContactSection';
-import TestimonialSection from './components/TestimonialSection';
+import Sections from './components/Sections';
 
-export default function MobileDevPortfolio() {
+export default function Portfolio() {
 	return (
-		<main className="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white overflow-x-hidden">
+		<main className="min-h-screen overflow-x-clip bg-white">
 			<HeroSection />
-			<SkillsSection />
-			<AppShowcase />
-			<DevelopmentProcess />
-			<TestimonialSection />
-			<ContactSection />
+			<Sections />
 		</main>
 	);
 }
