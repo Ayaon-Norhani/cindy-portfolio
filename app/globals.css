@@ -33,3 +33,19 @@ body {
 .animate-expand {
 	animation: expand 1s ease-out forwards;
 }
+
+.cursor {
+	display: inline-block;
+	width: 3px;
+	height: 1em;
+	margin-left: 6px;
+	vertical-align: text-bottom;
+	background: #8b2e36;
+	animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
