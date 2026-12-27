@@ -77,7 +77,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 export default function Sections() {
 	return (
 		<div className="bg-white font-[family-name:var(--font-geist-sans)] text-slate-900">
-			<Section id="technical expertise" title="Skills">
+			<Section id="skills" title="Skills">
 				<dl className="divide-y divide-slate-200">
 					{Object.entries(SKILLS).map(([group, items]) => (
 						<div key={group} className="grid gap-3 py-5 sm:grid-cols-[220px_1fr]">
@@ -129,7 +129,7 @@ export default function Sections() {
 
 			<Experience />
 
-			<Section id="development process" title="How I work">
+			<Section id="process" title="How I work">
 				<ol className="grid gap-8 md:grid-cols-3">
 					{PROCESS.map(([title, ...steps], i) => (
 						<li key={title} className="border-t-4 border-amber-300 pt-5">
@@ -163,8 +163,8 @@ export default function Sections() {
 			<Section id="contact" title="Let’s work together">
 				<p className="text-slate-600">Parañaque City, Metro Manila</p>
 				<div className="mt-6 flex flex-wrap items-center justify-center gap-5 font-medium">
-					<a href="mailto:norhani.ayaon@gmail.com" className="rounded-full bg-slate-900 px-7 py-3 text-white hover:bg-rose-700">Email me</a>
-					<a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="rounded-full border border-slate-300 px-7 py-3 hover:bg-slate-100">View resume</a>
+					<a href="mailto:norhani.ayaon@gmail.com" className="rounded-full bg-slate-900 px-7 py-3 text-white hover:bg-rose-700">Get in Touch</a>
+					<a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="rounded-full border border-slate-300 px-7 py-3 hover:bg-slate-100">Resume</a>
 					<SocialLinks />
 				</div>
 			</Section>
