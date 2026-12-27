@@ -12,7 +12,7 @@ const JOBS = [
 		],
 	},
 	{
-		title: 'Remote IT Support Specialist',
+		title: 'IT Support Specialist',
 		company: 'Ascenders Business Services, Pasig City',
 		dates: 'September 2022 – December 2022',
 		points: [

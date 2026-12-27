@@ -3,10 +3,10 @@
 import DotPortrait from './DotPortrait';
 
 const LINKS = [
-	['Skills', '#technical%20expertise'],
+	['Skills', '#skills'],
 	['Projects', '#projects'],
 	['Experience', '#experience'],
-	['Process', '#development%20process'],
+	['Process', '#process'],
 	['Reviews', '#testimonials'],
 	['Contact', '#contact'],
 ];
@@ -37,7 +37,7 @@ export default function HeroSection() {
 					<div className="md:text-left">
 						<h2 className={role}>Software Developer</h2>
 						<p className={`${blurb} mx-auto md:mx-0`}>
-							I build backend systems and APIs with Go and Python.
+							I build backend systems and APIs with Go.
 						</p>
 					</div>
 

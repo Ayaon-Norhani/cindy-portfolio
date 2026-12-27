@@ -5,7 +5,9 @@ import { useEffect, useRef } from 'react';
 // Background-removed photo in /public, e.g. '/portrait.png'. null = default silhouette.
 const PHOTO: string | null = '/portrait.png';
 const GAP = 5;
-const SWING = 22; // pixels: higher swings further
+const SWING = 15; // pixels: higher swings further
+const BUILD = 1800; // milliseconds from the first row to the last
+const SETTLE = 700; // milliseconds for each dot to fade and slide into place
 
 export default function DotPortrait() {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -23,7 +25,8 @@ export default function DotPortrait() {
 
 		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const pointer = { x: -999, y: -999 };
-		let dots: { x: number; y: number; color: string }[] = [];
+		let dots: { x: number; y: number; color: string; delay: number; drift: number }[] = [];
+		let startedAt = 0;
 		let frame = 0;
 		let cancelled = false;
 
@@ -41,7 +44,13 @@ export default function DotPortrait() {
 				for (let x = GAP; x < source.width; x += GAP) {
 					const i = (y * source.width + x) * 4;
 					if (data[i + 3] < 128) continue;
-					dots.push({ x, y, color: `rgb(${data[i]} ${data[i + 1]} ${data[i + 2]})` });
+					dots.push({
+						x,
+						y,
+						color: `rgb(${data[i]} ${data[i + 1]} ${data[i + 2]})`,
+						delay: (1 - y / source.height) * BUILD + Math.random() * 250, // bottom rows first
+						drift: (Math.random() - 0.5) * 50,
+					});
 				}
 			}
 		};
@@ -59,7 +68,11 @@ export default function DotPortrait() {
 
 		const render = (time: number) => {
 			ctx.clearRect(0, 0, width, height);
+			startedAt ||= time;
 			for (const dot of dots) {
+				const progress = still ? 1 : Math.min(1, Math.max(0, (time - startedAt - dot.delay) / SETTLE));
+				const eased = 1 - (1 - progress) ** 3;
+				const left = 1 - eased; // how far the dot still has to travel
 				// Pendulum: the head swings most, the shoulders stay planted, with a small ripple
 				const sway = still
 					? 0
@@ -67,14 +80,13 @@ export default function DotPortrait() {
 				const dx = dot.x - pointer.x;
 				const dy = dot.y - pointer.y;
 				const distance = Math.hypot(dx, dy) || 1;
-				// const push = Math.max(0, 1 - distance / 70) * 18;
-                const push = Math.max(0, 1 - distance / 55) * 6;
-                ctx.fillStyle = distance < 55 ? `hsl(${355 + (distance / 55) * 25} 55% 68%)` : dot.color;
-				// ctx.fillStyle = distance < 90 ? `hsl(${(distance * 3 + time / 6) % 360} 85% 55%)` : dot.color;
+				const push = Math.max(0, 1 - distance / 55) * 6;
+				ctx.globalAlpha = eased;
+				ctx.fillStyle = distance < 55 ? `hsl(${355 + (distance / 55) * 25} 55% 68%)` : dot.color;
 				ctx.beginPath();
 				ctx.arc(
-					dot.x + sway + (dx / distance) * push,
-					dot.y + (dy / distance) * push,
+					dot.x + sway * eased + dot.drift * left + (dx / distance) * push,
+					dot.y + 40 * left + (dy / distance) * push,
 					2.3,
 					0,
 					Math.PI * 2,
